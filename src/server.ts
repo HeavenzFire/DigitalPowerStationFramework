@@ -4,6 +4,8 @@ import fastifyStatic from '@fastify/static';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { createSimulationManager } from './sim/manager.js';
+import { estimateHarvest, type HarvestEstimateInput } from './energy/harvesting.js';
+import { planWorkloads, type WorkloadPlanInput } from './energy/workload-optimizer.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -22,6 +24,32 @@ async function buildServer() {
   app.get('/api/health', async () => ({ status: 'ok' }));
 
   app.get('/api/telemetry', async () => sim.getTelemetry());
+
+  // Engineering estimates only: these endpoints never actuate physical equipment.
+  app.post<{ Body: HarvestEstimateInput }>(
+    '/api/energy/harvest/estimate',
+    async (request, reply) => {
+      try {
+        return estimateHarvest(request.body);
+      } catch (error) {
+        const message = error instanceof Error ? error.message : 'Invalid harvest estimate input';
+        return reply.code(400).send({ error: message });
+      }
+    }
+  );
+
+  // Recommendation-only compute scheduling; no host processes are started or stopped.
+  app.post<{ Body: WorkloadPlanInput }>(
+    '/api/compute/workload-plan',
+    async (request, reply) => {
+      try {
+        return planWorkloads(request.body);
+      } catch (error) {
+        const message = error instanceof Error ? error.message : 'Invalid workload planning input';
+        return reply.code(400).send({ error: message });
+      }
+    }
+  );
 
   app.post<{ Body: { command: string; value?: number } }>(
     '/api/command',
