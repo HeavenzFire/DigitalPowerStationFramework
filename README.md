@@ -9,7 +9,7 @@ A reproducible engineering platform for estimating physical energy production, r
 - Converts measured DC voltage/current pairs into electrical power estimates.
 - Converts power over a time interval into watt-hours.
 - Plans computational workloads against renewable surplus and available battery energy while preserving a configured reserve.
-- Generates a deterministic reference evidence bundle with a SHA-256 manifest.
+- Records real meter observations in a provenance-aware, append-only JSONL ledger with a SHA-256 hash chain.\n- Generates a deterministic reference evidence bundle with a SHA-256 manifest.
 
 ## What it does not claim
 
@@ -33,7 +33,7 @@ The reproducible evidence bundle is written to:
 
 The manifest contains the SHA-256 digest of the exact evidence JSON bytes. Re-running the generator must produce byte-identical output. The evidence is explicitly classified as `deterministic_model_output_not_field_measurement`.
 
-## API
+## Metering ledger\n\nThe library in `src/energy/measurement-ledger.ts` appends timestamped meter observations with meter/channel identity, uncertainty, calibration status and optional raw-evidence reference. `verifyMeterLedger(path)` checks record ordering and the SHA-256 hash chain. It is tamper-evident, not tamper-proof; use one writer per file and independently preserve raw meter exports. This is a library interface only; no unauthenticated meter-ingestion endpoint is exposed.\n\n## API
 
 Start the service with `npm run dev` or build and run with `npm run build && npm start`.
 
