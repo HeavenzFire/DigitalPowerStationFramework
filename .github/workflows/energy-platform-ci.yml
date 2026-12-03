@@ -9,7 +9,7 @@ on:
       - "tsconfig.json"
       - ".github/workflows/energy-platform-ci.yml"
   push:
-    branches: [main]
+    branches: [main, feat/energy-harvesting-compute-optimizer]
     paths:
       - "src/energy/**"
       - "src/server.ts"
