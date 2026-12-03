@@ -33,7 +33,7 @@ export function buildReferenceEvidence() {
       cutOutSpeedMps: 25
     }],
     thermoelectric: [{ voltageV: 24, currentA: 2 }]
-  } as const;
+  };
 
   const workloadInput = {
     surplusPowerW: 300,
@@ -45,7 +45,7 @@ export function buildReferenceEvidence() {
       { id: "batch-analysis", estimatedPowerW: 250, runtimeSeconds: 3600, priority: 3, deferrable: true },
       { id: "index-refresh", estimatedPowerW: 300, runtimeSeconds: 1800, priority: 1, deferrable: true }
     ]
-  } as const;
+  };
 
   const harvest = estimateHarvest(harvestInput);
   const workloadPlan = planWorkloads(workloadInput);
