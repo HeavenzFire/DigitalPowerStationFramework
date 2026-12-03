@@ -2,7 +2,7 @@
 
 ## Product claim boundary
 
-Current implementation supports equation-based PV/wind/DC calculations, energy-unit conversion, recommendation-only workload planning, deterministic test scenarios, and CI execution. It does not yet ingest calibrated live meters or execute host workload scheduling.
+Current implementation supports equation-based PV/wind/DC calculations, energy-unit conversion, recommendation-only workload planning, deterministic test scenarios, CI execution, and a local append-only meter-observation ledger with SHA-256 chain verification. Live sensor acquisition and host workload execution are not implemented.
 
 ## Reproducible software validation
 
@@ -26,7 +26,7 @@ Expected reference assertions:
 
 The wind equation result is computed by the implementation; no wind-tunnel or turbine field result is implied.
 
-## Evidence bundle
+## Meter ledger verification\n\nThe ledger library appends observations with meter/channel identity, UTC timestamp, uncertainty, calibration status and optional raw-evidence pointer. Automated tests verify valid append/read integrity and detect edited records. The ledger is tamper-evident rather than tamper-proof and requires a single writer per file. Calibration declarations are supplied by the operator, not certified by this software.\n\n## Evidence bundle
 
 - `artifacts/evidence/reference-evidence.json`: deterministic inputs, outputs, assertions and limitations.
 - `artifacts/evidence/manifest.json`: schema version, benchmark ID, evidence classification and SHA-256 digest.
@@ -59,4 +59,4 @@ The evidence generator intentionally omits wall-clock timestamps so identical so
 
 ## Current status
 
-Automated reference-model checks are available in CI. Live meter acquisition, append-only field-data storage, device-level power profiling, real workload execution and independent field validation are not yet implemented.
+Automated reference-model checks are available in CI. Live sensor acquisition, device-level power profiling, real workload execution and independent field validation are not yet implemented. The ledger can record observations supplied by an operator or adapter, but no live hardware adapter is included.
