@@ -4,6 +4,11 @@ on:
   pull_request:
     paths:
       - "src/energy/**"
+      - "src/evidence/**"
+      - "scripts/**"
+      - "docs/**"
+      - "README.md"
+      - "artifacts/evidence/**"
       - "src/server.ts"
       - "package.json"
       - "tsconfig.json"
@@ -27,3 +32,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - run: npm run evidence:generate
+      - run: npm run evidence:verify
+      - uses: actions/upload-artifact@v4
+        with:
+          name: heavenzfire-energy-evidence
+          path: artifacts/evidence/
+          if-no-files-found: error
+          retention-days: 90
