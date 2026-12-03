@@ -1,0 +1,42 @@
+name: Energy platform CI
+
+on:
+  pull_request:
+    paths:
+      - "src/energy/**"
+      - "src/evidence/**"
+      - "scripts/**"
+      - "docs/**"
+      - "README.md"
+      - "artifacts/evidence/**"
+      - "src/server.ts"
+      - "package.json"
+      - "tsconfig.json"
+      - ".github/workflows/energy-platform-ci.yml"
+  push:
+    branches: [main, feat/energy-harvesting-compute-optimizer]
+    paths:
+      - "src/energy/**"
+      - "src/server.ts"
+      - "package.json"
+      - "tsconfig.json"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run evidence:generate
+      - run: npm run evidence:verify
+      - uses: actions/upload-artifact@v4
+        with:
+          name: heavenzfire-energy-evidence
+          path: artifacts/evidence/
+          if-no-files-found: error
+          retention-days: 90
