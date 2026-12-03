@@ -14,9 +14,10 @@ test("schedules higher priority workloads within the measured energy budget", ()
     ]
   });
   assert.equal(plan.energyBudgetWh, 125);
-  assert.equal(plan.scheduledEnergyWh, 50);
+  assert.equal(plan.scheduledEnergyWh, 100);
   assert.equal(plan.decisions.find((item) => item.id === "high")?.decision, "schedule");
   assert.equal(plan.decisions.find((item) => item.id === "low")?.decision, "schedule");
+  assert.equal(plan.remainingEnergyWh, 25);
 });
 
 test("does not violate battery reserve and blocks required work that cannot fit", () => {
