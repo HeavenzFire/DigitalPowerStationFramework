@@ -2,7 +2,11 @@
 
 ## Product claim boundary
 
-Current implementation supports equation-based PV/wind/DC calculations, energy-unit conversion, recommendation-only workload planning, deterministic test scenarios, CI execution, and a local append-only meter-observation ledger with SHA-256 chain verification. Live sensor acquisition and host workload execution are not implemented.
+Current implementation supports equation-based PV, wind and hydroelectric electrical estimates; solar-thermal useful-heat estimates; measured DC input calculations; separate electrical/thermal energy totals; recommendation-only workload planning; deterministic test scenarios; CI execution; and a local append-only meter-observation ledger with SHA-256 chain verification. Live sensor acquisition and host workload execution are not implemented.
+
+## Renewable portfolio model validation
+
+The portfolio includes deterministic unit tests for the hydroelectric equation and rated-power cap, solar-thermal efficiency factors, and separation of electrical and thermal carriers. These are software-model checks using declared inputs, not field measurements.
 
 ## Reproducible software validation
 

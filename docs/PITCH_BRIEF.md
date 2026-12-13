@@ -10,7 +10,7 @@ HeavenzFire is building a measurement-led software platform that connects energy
 
 It has four core functions:
 
-1. **Energy estimation:** transparent photovoltaic and wind equations plus measured DC input calculations.
+1. **Energy estimation:** transparent photovoltaic, wind and hydroelectric equations; solar-thermal useful-heat estimates; and measured DC input calculations.
 2. **Measurement provenance:** meter observations carry source, timestamp, channel, uncertainty, calibration state and a tamper-evident SHA-256 record chain.
 3. **Compute energy budgeting:** workloads are costed in Wh and planned against available renewable surplus and battery energy while protecting a reserve.
 4. **Reproducible evidence:** deterministic benchmark inputs and outputs are packaged with a SHA-256 manifest and run automatically in CI.
@@ -23,7 +23,7 @@ The initial value proposition to test is better operational visibility and more 
 
 ## What exists today
 
-- TypeScript calculation modules for PV, wind and measured DC input.
+- TypeScript calculation modules for PV, wind, hydroelectric output, solar-thermal useful heat and measured DC input. Electrical and thermal totals remain separate.
 - Workload energy-budget planner with reserve preservation.
 - Append-only JSONL meter-observation ledger with hash-chain verification.
 - Fastify API endpoints for energy estimation and workload planning.
