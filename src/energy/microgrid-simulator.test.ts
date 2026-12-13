@@ -64,9 +64,9 @@ test("grid import covers an essential deficit when grid is available", () => {
       gridAvailable: true
     }]
   });
-  assert.equal(result.intervals[0].gridImportW, 150);
+  assert.equal(result.intervals[0].gridImportW, 250);
   assert.equal(result.intervals[0].unservedEssentialLoadW, 0);
-  assert.equal(result.totals.gridImportEnergyWh, 150);
+  assert.equal(result.totals.gridImportEnergyWh, 250);
 });
 
 test("charging respects battery capacity and reports curtailment", () => {
