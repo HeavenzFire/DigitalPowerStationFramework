@@ -53,8 +53,8 @@ test("harvest estimate keeps electrical and thermal carriers separate", () => {
       opticalEfficiency: 0.8, thermalEfficiency: 0.5
     }]
   });
-  assert.equal(result.totalPowerW, 200 + 3922.66);
-  assert.equal(result.totalEnergyWh, 200 + 3922.66);
+  assert.ok(Math.abs(result.totalPowerW - (200 + 3922.66)) < 1e-9);
+  assert.ok(Math.abs(result.totalEnergyWh - (200 + 3922.66)) < 1e-9);
   assert.equal(result.totalThermalPowerW, 640);
   assert.equal(result.totalThermalEnergyWh, 640);
   assert.deepEqual(
