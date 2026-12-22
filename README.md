@@ -93,3 +93,8 @@ This software is not a battery management system, inverter controller, grid inte
 ## Pitch-safe statement
 
 "HeavenzFire is developing a measurement-led energy and compute orchestration platform. Its current software estimates renewable output from declared physical inputs, plans flexible workloads against an explicit energy budget, and produces deterministic evidence artifacts. Field energy production and measured compute savings remain pilot-validation objectives."
+
+
+## Unified renewable portfolio
+
+The current portfolio estimator covers photovoltaic, wind and hydroelectric electrical output, solar-thermal useful heat, and measured DC input calculations. Electrical and thermal totals are reported separately. The broader technology register, assumptions, evidence boundaries and staged integration plan are documented in [docs/UNIFIED_RENEWABLE_PORTFOLIO.md](docs/UNIFIED_RENEWABLE_PORTFOLIO.md). Geothermal, biomass/biogas, tidal/wave, heat pumps and storage remain design or measurement work until source-specific models and validation evidence are available.
